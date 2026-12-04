@@ -9,10 +9,6 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 // CREATE PAYMENT INTENT
 // ==========================================
 
-// ==========================================
-// CREATE PAYMENT INTENT
-// ==========================================
-
 const createPaymentIntent = async (req, res) => {
   try {
     // Get booking ID from frontend

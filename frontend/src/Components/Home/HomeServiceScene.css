@@ -1,0 +1,79 @@
+/* =================================
+   FLOATING SERVICE CARDS
+================================= */
+
+.service-floating-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 160px;
+  padding: 11px 16px 11px 12px;
+
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(196, 181, 253, 0.6);
+  border-radius: 18px;
+
+  box-shadow:
+    0 18px 40px rgba(99, 75, 170, 0.18),
+    0 4px 10px rgba(99, 75, 170, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+
+  font-family: inherit;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.service-floating-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  border-radius: 12px;
+  font-size: 21px;
+}
+
+.service-floating-title {
+  color: #37305f;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+  .service-floating-card {
+    min-width: 140px;
+    padding: 9px 12px 9px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-floating-card {
+    min-width: 0;
+    padding: 6px 10px 6px 7px;
+    gap: 7px;
+    border-radius: 13px;
+  }
+
+  .service-floating-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+
+  .service-floating-title {
+    font-size: 11px;
+  }
+}
