@@ -1,3 +1,9 @@
+/* Stops the stray horizontal scrollbar (put this in your global CSS if you prefer) */
+html,
+body {
+  overflow-x: hidden;
+}
+
 /* =================================
    HERO SECTION
 ================================= */
@@ -20,8 +26,6 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
 }
 
 .hero-3d-bg canvas {
@@ -48,7 +52,7 @@
   --rx: 0deg;
   --ry: 0deg;
 
-  max-width: 610px;
+  max-width: 680px;
   pointer-events: auto;
 
   transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
@@ -81,18 +85,16 @@
 /* Headline with extruded 3D depth */
 .hero-content h1 {
   margin: 0 0 22px;
-  font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.03em;
   color: #0f1226;
   transform: translateZ(60px);
   text-shadow:
-    0 1px 0 #2b2f55,
-    0 2px 0 #262a4d,
-    0 3px 0 #212545,
-    0 4px 0 #1c203c,
-    0 14px 22px rgba(15, 18, 38, 0.22);
+    0 1px 0 #3b3f66,
+    0 2px 0 #2b2f55,
+    0 10px 18px rgba(15, 18, 38, 0.16);
 }
 
 .hero-content h1 span {
@@ -103,12 +105,11 @@
   background-clip: text;
   text-shadow: none;
   /* drop-shadow stack works with gradient text, unlike text-shadow */
+  white-space: nowrap;
   filter:
     drop-shadow(0 1px 0 #3730a3)
-    drop-shadow(0 2px 0 #3730a3)
-    drop-shadow(0 3px 0 #312e81)
-    drop-shadow(0 4px 0 #312e81)
-    drop-shadow(0 14px 18px rgba(79, 70, 229, 0.3));
+    drop-shadow(0 2px 0 #312e81)
+    drop-shadow(0 10px 14px rgba(79, 70, 229, 0.25));
 }
 
 .hero-content p {
@@ -241,11 +242,8 @@
     transform: none;
   }
 
-  .hero-content h1 {
-    text-shadow:
-      0 1px 0 #2b2f55,
-      0 2px 0 #212545,
-      0 8px 14px rgba(15, 18, 38, 0.2);
+  .hero-content h1 span {
+    white-space: normal;
   }
 }
 

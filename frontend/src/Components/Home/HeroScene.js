@@ -85,34 +85,75 @@ function Broom(props) {
    Mobile : house sits below the text.
 ================================= */
 
+// Extents of the diorama in local units
+const REACH = 2.9; // how far the platform / cards reach sideways from the centre
+const SCENE_H = 5.0;
+const SCENE_MID_Y = 1.9; // vertical centre of the house
+const LOOK_Y = 1.5; // camera target height
+const TEXT_MAX_W = 680; // must match .hero-content max-width in Hero.css
+
 function Layout() {
   const { viewport, size } = useThree();
   const mobile = size.width < 900;
+  const vw = viewport.width;
+  const vh = viewport.height;
 
-  const s = mobile
-    ? Math.min(0.78, viewport.width / 6.2)
-    : Math.min(1, Math.max(0.8, viewport.width / 13));
+  // Cards are screen-space HTML (fixed pixel size), so convert half a card to world units
+  const cardHalf = ((mobile ? 55 : 100) * vh) / size.height;
 
-  const x = mobile ? 0 : viewport.width * 0.25;
-  const y = mobile ? 1.3 - viewport.height * 0.25 - 1.3 * s : -0.1;
+  let s, x, y;
+
+  if (mobile) {
+    const regionPx = Math.min(size.height * 0.46, 420);
+    const regionH = (vh * regionPx) / size.height;
+
+    s = Math.min(
+      0.92,
+      (regionH * 0.95) / SCENE_H,
+      ((vw * 0.96) / 2 - cardHalf) / REACH
+    );
+    s = Math.max(s, 0.4);
+    x = 0;
+
+    const regionCenterY =
+      LOOK_Y - (vh * (size.height / 2 - regionPx / 2)) / size.height;
+    y = regionCenterY - SCENE_MID_Y * s;
+  } else {
+    const pad = Math.min(64, size.width * 0.05);
+    const textRightPx = Math.max(0, (size.width - 1320) / 2) + pad + TEXT_MAX_W;
+    const freeW = vw * (1 - textRightPx / size.width);
+    const margin = vw * 0.03;
+
+    s = Math.min(
+      0.92,
+      (vh * 0.82) / SCENE_H,
+      ((freeW - margin) / 2 - cardHalf) / REACH
+    );
+    s = Math.max(s, 0.45);
+
+    // Right edge of the scene (platform or card) stays `margin` inside the screen
+    const halfExtent = REACH * s + cardHalf;
+    x = vw / 2 - margin - halfExtent;
+    y = LOOK_Y - SCENE_MID_Y * s;
+  }
 
   return (
     <>
       <group position={[x, y, 0]} scale={s}>
         {/* Backdrop orbs */}
-        <mesh position={[0.3, 1.8, -3.2]}>
-          <sphereGeometry args={[2.7, 64, 64]} />
+        <mesh position={[0.2, 1.9, -3]}>
+          <sphereGeometry args={[2.1, 64, 64]} />
           <MeshDistortMaterial
             color="#c4b5fd"
             transparent
-            opacity={0.32}
-            distort={0.28}
+            opacity={0.28}
+            distort={0.25}
             speed={1.4}
             roughness={0.2}
           />
         </mesh>
-        <mesh position={[-3.4, -0.6, -1.2]}>
-          <sphereGeometry args={[0.55, 32, 32]} />
+        <mesh position={[-2.8, 0.1, -1.6]}>
+          <sphereGeometry args={[0.4, 32, 32]} />
           <MeshDistortMaterial
             color="#a5b4fc"
             transparent
@@ -123,19 +164,19 @@ function Layout() {
         </mesh>
 
         {/* The house diorama with its service cards */}
-        <Scene />
+        <Scene baseYaw={0.35} controlCamera={false} />
 
-        {/* Floating tools */}
+        {/* Floating tools (desktop only) */}
         {!mobile && (
           <>
-            <Float speed={1.6} rotationIntensity={0.9} floatIntensity={1.3}>
-              <Wrench position={[-3.6, 4.1, -1]} rotation={[0.3, 0.4, 0.6]} scale={1.1} />
+            <Float speed={1.6} rotationIntensity={0.6} floatIntensity={0.8}>
+              <Wrench position={[-3.2, 3.5, -1]} rotation={[0.3, 0.4, 0.6]} scale={0.9} />
             </Float>
-            <Float speed={1.3} rotationIntensity={0.6} floatIntensity={1.2}>
-              <Bulb position={[3.6, 4.7, -1.2]} scale={1.2} />
+            <Float speed={1.3} rotationIntensity={0.5} floatIntensity={0.8}>
+              <Bulb position={[3.3, 4.0, -1.5]} scale={1} />
             </Float>
-            <Float speed={1.8} rotationIntensity={0.7} floatIntensity={1}>
-              <Broom position={[-4, -0.2, 0.4]} rotation={[0.2, 0.3, -0.5]} scale={1} />
+            <Float speed={1.8} rotationIntensity={0.5} floatIntensity={0.7}>
+              <Broom position={[-3.7, -0.1, -0.5]} rotation={[0.2, 0.3, -0.5]} scale={0.85} />
             </Float>
           </>
         )}
@@ -172,7 +213,8 @@ export default function HeroScene({ eventSource }) {
   return (
     <Canvas
       shadows="soft"
-      camera={{ position: [3.4, 3.6, 9.4], fov: 34 }}
+      camera={{ position: [0, 3.6, 11.5], fov: 34 }}
+      onCreated={({ camera }) => camera.lookAt(0, 1.5, 0)}
       gl={{ alpha: true, antialias: true }}
       dpr={[1, 2]}
       eventSource={eventSource}

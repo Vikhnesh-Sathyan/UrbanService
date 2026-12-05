@@ -352,23 +352,23 @@ function FloatingServiceCard({ position, icon, title, color, delay = 0 }) {
 ================================= */
 
 const SERVICES = [
-  { icon: "🔧", title: "Plumbing", color: "#eee8ff", position: [-2.3, 3.1, 0.9], delay: 0 },
-  { icon: "⚡", title: "Electrical", color: "#fff3d6", position: [2.4, 3.0, 0.6], delay: 1 },
-  { icon: "✂️", title: "Beauty", color: "#ffe4ee", position: [-2.7, 1.0, 1.5], delay: 1.6 },
-  { icon: "🧹", title: "Cleaning", color: "#e2f5e3", position: [2.6, 0.9, 1.5], delay: 2.2 }
+  { icon: "🔧", title: "Plumbing", color: "#eee8ff", position: [-1.9, 3.1, 0.6], delay: 0 },
+  { icon: "⚡", title: "Electrical", color: "#fff3d6", position: [2.0, 3.0, 0.4], delay: 1 },
+  { icon: "✂️", title: "Beauty", color: "#ffe4ee", position: [-2.2, 1.0, 1.2], delay: 1.6 },
+  { icon: "🧹", title: "Cleaning", color: "#e2f5e3", position: [2.3, 0.9, 1.2], delay: 2.2 }
 ];
 
-export function Scene() {
+export function Scene({ baseYaw = -0.1, controlCamera = true }) {
   const rig = useRef();
 
   // Soft pointer parallax: the whole diorama turns slightly toward the cursor
   useFrame((state) => {
     if (!rig.current) return;
-    const targetY = state.pointer.x * 0.3 - 0.1;
+    const targetY = state.pointer.x * 0.25 + baseYaw;
     const targetX = -state.pointer.y * 0.05;
     rig.current.rotation.y = THREE.MathUtils.lerp(rig.current.rotation.y, targetY, 0.05);
     rig.current.rotation.x = THREE.MathUtils.lerp(rig.current.rotation.x, targetX, 0.05);
-    state.camera.lookAt(0, 1.3, 0);
+    if (controlCamera) state.camera.lookAt(0, 1.3, 0);
   });
 
   return (
