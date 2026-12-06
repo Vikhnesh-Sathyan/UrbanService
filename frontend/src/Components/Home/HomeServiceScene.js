@@ -2,7 +2,8 @@ import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
-  Html,
+  Text,
+  RoundedBox,
   Environment,
   Lightformer,
   ContactShadows,
@@ -10,6 +11,15 @@ import {
 } from "@react-three/drei";
 
 import "./HomeServiceScene.css";
+
+console.log(
+  "HOUSE CHECK",
+  "Html:", typeof Html,
+  "Environment:", typeof Environment,
+  "Lightformer:", typeof Lightformer,
+  "ContactShadows:", typeof ContactShadows,
+  "Sparkles:", typeof Sparkles
+);
 
 /* =================================
    PALETTE
@@ -323,39 +333,161 @@ function FlowerPot({ position, bloom = "#f472b6" }) {
    crisp, readable and are never skewed or oversized by the camera.
 ================================= */
 
-function FloatingServiceCard({ position, icon, title, color, delay = 0 }) {
+
+function FloatingServiceCard({
+  position,
+  title,
+  subtitle,
+  monogram,
+  color,
+  delay = 0
+}) {
   const ref = useRef();
 
   useFrame((state) => {
-    if (ref.current) {
-      const t = state.clock.elapsedTime + delay;
-      ref.current.position.y = position[1] + Math.sin(t * 1.2) * 0.1;
-    }
+    if (!ref.current) return;
+
+    const t = state.clock.elapsedTime + delay;
+
+    ref.current.position.y =
+      position[1] + Math.sin(t * 0.9) * 0.09;
+
+    ref.current.rotation.z =
+      Math.sin(t * 0.65) * 0.025;
   });
 
   return (
     <group ref={ref} position={position}>
-      <Html center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-        <div className="service-floating-card">
-          <span className="service-floating-icon" style={{ background: color }}>
-            {icon}
-          </span>
-          <strong className="service-floating-title">{title}</strong>
-        </div>
-      </Html>
+
+      {/* Soft floating shadow */}
+      <mesh position={[0, -0.045, -0.07]}>
+        <planeGeometry args={[1.85, 0.72]} />
+        <meshBasicMaterial
+          color="#65528f"
+          transparent
+          opacity={0.12}
+        />
+      </mesh>
+
+      {/* Premium card body */}
+      <RoundedBox
+        args={[1.85, 0.72, 0.09]}
+        radius={0.09}
+        smoothness={5}
+        castShadow
+      >
+        <meshPhysicalMaterial
+          color="#fffdfb"
+          roughness={0.3}
+          metalness={0.02}
+          clearcoat={0.8}
+          clearcoatRoughness={0.2}
+        />
+      </RoundedBox>
+
+      {/* Lavender accent strip */}
+      <RoundedBox
+        args={[0.045, 0.48, 0.025]}
+        radius={0.02}
+        smoothness={3}
+        position={[-0.84, 0, 0.065]}
+      >
+        <meshBasicMaterial color={color} />
+      </RoundedBox>
+
+      {/* Icon background */}
+      <mesh position={[-0.55, 0, 0.075]}>
+        <circleGeometry args={[0.19, 40]} />
+        <meshBasicMaterial color={color} />
+      </mesh>
+
+      {/* Service monogram */}
+      <Text
+        position={[-0.55, 0, 0.105]}
+        fontSize={0.13}
+        color="#514276"
+        anchorX="center"
+        anchorY="middle"
+        depthOffset={-1}
+      >
+        {monogram}
+      </Text>
+
+      {/* Service title */}
+      <Text
+        position={[-0.27, 0.075, 0.075]}
+        fontSize={0.155}
+        color="#352b50"
+        anchorX="left"
+        anchorY="middle"
+        maxWidth={1.0}
+        depthOffset={-1}
+      >
+        {title}
+      </Text>
+
+      {/* Service subtitle */}
+      <Text
+        position={[-0.27, -0.13, 0.075]}
+        fontSize={0.075}
+        color="#92869f"
+        anchorX="left"
+        anchorY="middle"
+        maxWidth={1.0}
+        letterSpacing={0.5}
+        depthOffset={-1}
+      >
+        {subtitle}
+      </Text>
+
+      {/* Small premium status indicator */}
+      <mesh position={[0.73, 0.22, 0.08]}>
+        <circleGeometry args={[0.035, 20]} />
+        <meshBasicMaterial color="#83bd83" />
+      </mesh>
+
     </group>
   );
 }
+
 
 /* =================================
    SCENE
 ================================= */
 
 const SERVICES = [
-  { icon: "🔧", title: "Plumbing", color: "#eee8ff", position: [-1.9, 3.1, 0.6], delay: 0 },
-  { icon: "⚡", title: "Electrical", color: "#fff3d6", position: [2.0, 3.0, 0.4], delay: 1 },
-  { icon: "✂️", title: "Beauty", color: "#ffe4ee", position: [-2.2, 1.0, 1.2], delay: 1.6 },
-  { icon: "🧹", title: "Cleaning", color: "#e2f5e3", position: [2.3, 0.9, 1.2], delay: 2.2 }
+  {
+    title: "Plumbing",
+    subtitle: "REPAIR & INSTALLATION",
+    monogram: "PL",
+    color: "#e6dcff",
+    position: [-2.0, 3.1, 0.6],
+    delay: 0
+  },
+  {
+    title: "Electrical",
+    subtitle: "SAFE & RELIABLE",
+    monogram: "EL",
+    color: "#fff0c9",
+    position: [2.0, 3.0, 0.4],
+    delay: 1
+  },
+  {
+    title: "Beauty",
+    subtitle: "PERSONAL CARE",
+    monogram: "BE",
+    color: "#ffe1ed",
+    position: [-2.2, 1.0, 1.2],
+    delay: 1.6
+  },
+  {
+    title: "Cleaning",
+    subtitle: "HOME CARE",
+    monogram: "CL",
+    color: "#dff3df",
+    position: [2.3, 0.9, 1.2],
+    delay: 2.2
+  }
 ];
 
 export function Scene({ baseYaw = -0.1, controlCamera = true }) {

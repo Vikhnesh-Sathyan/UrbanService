@@ -14,6 +14,8 @@ import {
 
 import "../../styles/Services.css";
 
+import servicesImg from "../../assets/services-house.png";
+
 const categories = [
   {
     icon: <FaSpa />,
@@ -89,6 +91,14 @@ function Services() {
           book trusted professionals for everyday services.
         </p>
 
+      </div>
+
+          {/* Services Showcase Image */}
+      <div className="services-showcase">
+        <img
+          src={servicesImg}
+          alt="Home services: window repair, plumbing, house painting and cleaning"
+        />
       </div>
 
 

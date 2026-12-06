@@ -11,6 +11,18 @@ import {
 
 import { Scene } from "./HomeServiceScene";
 
+console.log(
+  "HERO CHECK",
+  "Scene:", typeof Scene,
+  "Canvas:", typeof Canvas,
+  "Environment:", typeof Environment,
+  "Lightformer:", typeof Lightformer,
+  "ContactShadows:", typeof ContactShadows,
+  "Sparkles:", typeof Sparkles,
+  "Float:", typeof Float,
+  "MeshDistortMaterial:", typeof MeshDistortMaterial
+);
+
 /* =================================
    FLOATING 3D TOOLS
 ================================= */

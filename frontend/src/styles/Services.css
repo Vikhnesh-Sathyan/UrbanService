@@ -326,3 +326,22 @@
   }
 
 }
+
+.services-showcase {
+  display: flex;
+  justify-content: center;
+  margin: 40px auto 50px;
+}
+
+.services-showcase img {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+  .services-showcase {
+    margin: 24px auto 32px;
+  }
+}
